@@ -1,0 +1,2531 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JhumkaGlow - Traditional Elegance, Handcrafted Beauty</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- GSAP -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+  <style>
+    /* ========== CSS Variables ========== */
+    :root {
+      --brown-dark: #5C4033;
+      --brown-medium: #8B6F47;
+      --brown-light: #C19A6B;
+      --beige: #F5E6D3;
+      --cream: #FDF8F3;
+      --gold: #D4AF37;
+      --gold-light: #E8C547;
+      --white: #FFFFFF;
+      --black: #1A1A1A;
+      --gray: #666666;
+
+      --font-heading: 'Libre Baskerville', serif;
+      --font-body: 'Inter', sans-serif;
+
+      --shadow-sm: 0 2px 10px rgba(92, 64, 51, 0.1);
+      --shadow-md: 0 5px 20px rgba(92, 64, 51, 0.15);
+      --shadow-lg: 0 10px 40px rgba(92, 64, 51, 0.2);
+
+      --transition: all 0.3s ease;
+      --transition-slow: all 0.5s ease;
+    }
+
+    /* ========== Reset & Base ========== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background-color: var(--cream);
+      color: var(--brown-dark);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+      transition: var(--transition);
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+    }
+
+    button {
+      cursor: pointer;
+      font-family: var(--font-body);
+      border: none;
+      outline: none;
+    }
+
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .section-title {
+      font-family: var(--font-heading);
+      font-size: clamp(2rem, 4vw, 3rem);
+      color: var(--brown-dark);
+      text-align: center;
+      margin-bottom: 1rem;
+    }
+
+    .section-subtitle {
+      text-align: center;
+      color: var(--brown-medium);
+      font-size: 1.1rem;
+      max-width: 600px;
+      margin: 0 auto 3rem;
+    }
+
+    /* ========== Header ========== */
+    .header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      background: rgba(253, 248, 243, 0.8);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(193, 154, 107, 0.2);
+      transition: var(--transition);
+    }
+
+    .header.scrolled {
+      background: rgba(253, 248, 243, 0.95);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .header-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 20px;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .nav-left {
+      display: flex;
+      gap: 2rem;
+    }
+
+    .nav-left a {
+      font-weight: 500;
+      color: var(--brown-dark);
+      position: relative;
+      padding: 0.5rem 0;
+    }
+
+    .nav-left a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--gold);
+      transition: var(--transition);
+    }
+
+    .nav-left a:hover::after {
+      width: 100%;
+    }
+
+    .logo {
+      font-family: var(--font-heading);
+      font-size: 1.8rem;
+      color: var(--brown-dark);
+      font-weight: 700;
+    }
+
+    .logo span {
+      color: var(--gold);
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    .nav-icon {
+      font-size: 1.2rem;
+      color: var(--brown-dark);
+      position: relative;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .nav-icon:hover {
+      color: var(--gold);
+      transform: scale(1.1);
+    }
+
+    .cart-count {
+      position: absolute;
+      top: -8px;
+      right: -8px;
+      background: var(--gold);
+      color: var(--white);
+      font-size: 0.7rem;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+    }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      z-index: 1001;
+    }
+
+    .hamburger span {
+      width: 25px;
+      height: 2px;
+      background: var(--brown-dark);
+      transition: var(--transition);
+    }
+
+    .hamburger.active span:nth-child(1) {
+      transform: rotate(45deg) translate(5px, 5px);
+    }
+
+    .hamburger.active span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .hamburger.active span:nth-child(3) {
+      transform: rotate(-45deg) translate(5px, -5px);
+    }
+
+    /* Mobile Menu */
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: var(--cream);
+      z-index: 999;
+      padding: 100px 40px;
+      transform: translateX(100%);
+      transition: var(--transition-slow);
+    }
+
+    .mobile-menu.active {
+      transform: translateX(0);
+    }
+
+    .mobile-menu a {
+      display: block;
+      font-size: 1.5rem;
+      padding: 1rem 0;
+      color: var(--brown-dark);
+      border-bottom: 1px solid var(--beige);
+      font-family: var(--font-heading);
+    }
+
+    /* ========== Hero Section ========== */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      background: linear-gradient(135deg, rgba(92, 64, 51, 0.85) 0%, rgba(139, 111, 71, 0.8) 100%),
+        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" patternUnits="userSpaceOnUse" width="100" height="100"><circle cx="25" cy="25" r="1" fill="%23D4AF37" opacity="0.1"/><circle cx="75" cy="75" r="1" fill="%23D4AF37" opacity="0.1"/><circle cx="50" cy="10" r="0.5" fill="%23D4AF37" opacity="0.15"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+      position: relative;
+      overflow: hidden;
+      padding-top: 80px;
+    }
+
+    .hero-container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .hero-content {
+      color: var(--white);
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(212, 175, 55, 0.2);
+      border: 1px solid var(--gold);
+      padding: 0.5rem 1.5rem;
+      border-radius: 50px;
+      font-size: 0.9rem;
+      margin-bottom: 1.5rem;
+      color: var(--gold-light);
+    }
+
+    .hero-title {
+      font-family: var(--font-heading);
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      line-height: 1.2;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-title span {
+      color: var(--gold);
+    }
+
+    .hero-description {
+      font-size: 1.2rem;
+      opacity: 0.9;
+      margin-bottom: 2rem;
+      max-width: 500px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 1rem 2.5rem;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 1rem;
+      transition: var(--transition);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .btn-primary {
+      background: var(--gold);
+      color: var(--brown-dark);
+    }
+
+    .btn-primary:hover {
+      background: var(--gold-light);
+      transform: translateY(-3px);
+      box-shadow: 0 10px 30px rgba(212, 175, 55, 0.4);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--white);
+      border: 2px solid var(--white);
+    }
+
+    .btn-secondary:hover {
+      background: var(--white);
+      color: var(--brown-dark);
+    }
+
+    .hero-visual {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 500px;
+    }
+
+    .jhumka-showcase {
+      position: relative;
+      width: 100%;
+      height: 100%;
+    }
+
+    .jhumka-item {
+      position: absolute;
+      background: linear-gradient(135deg, var(--gold) 0%, var(--brown-light) 100%);
+      border-radius: 50% 50% 60% 60%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-lg);
+      animation: float 3s ease-in-out infinite;
+    }
+
+    .jhumka-item::before {
+      content: '';
+      position: absolute;
+      top: -20px;
+      width: 30%;
+      height: 20px;
+      background: var(--gold);
+      border-radius: 50%;
+    }
+
+    .jhumka-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: inherit;
+    }
+
+    .jhumka-1 {
+      width: 120px;
+      height: 140px;
+      top: 10%;
+      left: 10%;
+      animation-delay: 0s;
+      background: url('https://m.media-amazon.com/images/I/71vFivN2SRL._AC_UY1100_.jpg') center/cover;
+    }
+
+    .jhumka-2 {
+      width: 100px;
+      height: 120px;
+      top: 5%;
+      right: 20%;
+      animation-delay: 0.5s;
+      background: url('https://images.meesho.com/images/products/263754229/nug9s_512.webp?width=512') center/cover;
+    }
+
+    .jhumka-3 {
+      width: 140px;
+      height: 160px;
+      bottom: 20%;
+      left: 25%;
+      animation-delay: 1s;
+      background: url('https://www.griiham.in/cdn/shop/files/Silver-Plated-oxidised-Earrings-Jhumka-Jhumkas-Earrings-Griiham_614d9ff3-2725-440f-803f-5b12df5207ea.jpg?v=1747816740') center/cover;
+    }
+
+    .jhumka-4 {
+      width: 90px;
+      height: 110px;
+      bottom: 15%;
+      right: 10%;
+      animation-delay: 1.5s;
+      background: url('https://assets.ajio.com/medias/sys_master/root/20240617/Ce9u/666fcf4f1d763220fac35544/-473Wx593H-700076290-multi-MODEL.jpg') center/cover;
+    }
+
+    @keyframes float {
+
+      0%,
+      100% {
+        transform: translateY(0) rotate(-5deg);
+      }
+
+      50% {
+        transform: translateY(-20px) rotate(5deg);
+      }
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 3rem;
+      margin-top: 3rem;
+      padding-top: 2rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .stat-item h3 {
+      font-family: var(--font-heading);
+      font-size: 2rem;
+      color: var(--gold);
+    }
+
+    .stat-item p {
+      font-size: 0.9rem;
+      opacity: 0.8;
+    }
+
+    /* ========== About Section ========== */
+    .about {
+      padding: 100px 0;
+      background: var(--white);
+    }
+
+    .about-container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .about-image {
+      position: relative;
+    }
+
+    .about-img-main {
+      width: 100%;
+      height: 500px;
+      background: linear-gradient(135deg, rgba(245, 230, 211, 0.9) 0%, rgba(193, 154, 107, 0.8) 100%),
+        url('https://images.unsplash.com/photo-1617038260897-41a1f14a8ca0?w=600&h=700&fit=crop') center/cover;
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .about-img-main::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, transparent 0%, rgba(92, 64, 51, 0.3) 100%);
+    }
+
+    .about-floating-card {
+      position: absolute;
+      bottom: -30px;
+      right: -30px;
+      background: var(--white);
+      padding: 1.5rem 2rem;
+      border-radius: 15px;
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .floating-icon {
+      width: 60px;
+      height: 60px;
+      background: linear-gradient(135deg, var(--gold) 0%, var(--brown-light) 100%);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+    }
+
+    .floating-text h4 {
+      font-family: var(--font-heading);
+      color: var(--brown-dark);
+    }
+
+    .floating-text p {
+      font-size: 0.9rem;
+      color: var(--gray);
+    }
+
+    .about-content h2 {
+      font-family: var(--font-heading);
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      color: var(--brown-dark);
+      margin-bottom: 1.5rem;
+    }
+
+    .about-content h2 span {
+      color: var(--gold);
+    }
+
+    .about-content p {
+      color: var(--gray);
+      margin-bottom: 1.5rem;
+      font-size: 1.1rem;
+    }
+
+    .about-features {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      margin: 2rem 0;
+    }
+
+    .feature-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+
+    .feature-icon {
+      width: 50px;
+      height: 50px;
+      background: var(--beige);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold);
+      font-size: 1.3rem;
+      flex-shrink: 0;
+    }
+
+    .feature-text h4 {
+      font-weight: 600;
+      color: var(--brown-dark);
+      margin-bottom: 0.3rem;
+    }
+
+    .feature-text p {
+      font-size: 0.9rem;
+      color: var(--gray);
+      margin: 0;
+    }
+
+    /* ========== Why Choose Section ========== */
+    .why-choose {
+      padding: 100px 0;
+      background: var(--beige) !important;
+      display: block !important;
+      visibility: visible !important;
+      opacity: 1 !important;
+      position: relative;
+      z-index: 10;
+      min-height: 500px;
+    }
+
+    .why-cards {
+      display: grid !important;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      margin-top: 3rem;
+      opacity: 1 !important;
+      visibility: visible !important;
+    }
+
+    .why-card {
+      background: var(--white);
+      padding: 3rem 2rem;
+      border-radius: 20px;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+      opacity: 1 !important;
+      visibility: visible !important;
+    }
+
+    .why-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--gold) 0%, var(--brown-light) 100%);
+      transform: scaleX(0);
+      transition: var(--transition);
+    }
+
+    .why-card:hover {
+      transform: translateY(-10px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .why-card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .why-icon {
+      width: 80px;
+      height: 80px;
+      background: linear-gradient(135deg, var(--beige) 0%, var(--cream) 100%);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1.5rem;
+      font-size: 2rem;
+    }
+
+    .why-card h3 {
+      font-family: var(--font-heading);
+      font-size: 1.4rem;
+      color: var(--brown-dark);
+      margin-bottom: 1rem;
+    }
+
+    .why-card p {
+      color: var(--gray);
+      line-height: 1.7;
+    }
+
+    /* ========== Products Section ========== */
+    .products {
+      padding: 100px 0;
+      background: var(--white);
+      display: block !important;
+      visibility: visible !important;
+      opacity: 1 !important;
+      position: relative;
+      z-index: 1;
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+    }
+
+    .product-card {
+      background: var(--white);
+      border-radius: 20px;
+      overflow: hidden;
+      transition: var(--transition);
+      position: relative;
+      opacity: 1;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .product-card:hover {
+      transform: translateY(-10px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .product-badge {
+      position: absolute;
+      top: 15px;
+      left: 15px;
+      background: var(--gold);
+      color: var(--white);
+      padding: 0.3rem 1rem;
+      border-radius: 50px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      z-index: 10;
+    }
+
+    .product-wishlist {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      width: 40px;
+      height: 40px;
+      background: var(--white);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: var(--transition);
+      z-index: 10;
+    }
+
+    .product-wishlist:hover {
+      background: var(--gold);
+      color: var(--white);
+    }
+
+    .product-wishlist.active {
+      background: #e74c3c;
+      color: var(--white);
+    }
+
+    .product-image {
+      height: 280px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-color: var(--beige);
+      opacity: 1;
+    }
+
+    .product-image::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, transparent 0%, rgba(0, 0, 0, 0.1) 100%);
+      transition: var(--transition);
+    }
+
+    .product-card:hover .product-image::before {
+      background: linear-gradient(135deg, transparent 0%, rgba(0, 0, 0, 0.2) 100%);
+    }
+
+    .product-card[data-product="1"] .product-image {
+      background-image: url('https://assets.ajio.com/medias/sys_master/root/20240617/Ce9u/666fcf4f1d763220fac35544/-473Wx593H-700076290-multi-MODEL.jpg');
+    }
+
+    .product-card[data-product="2"] .product-image {
+      background-image: url('https://www.9blings.com/cdn/shop/files/2111-53-1.webp?v=1727353174&width=1200');
+    }
+
+    .product-card[data-product="3"] .product-image {
+      background-image: url('https://www.chidambaramgoldcovering.com/image/cache/catalog/ChidambaramGoldCovering/earrings/er3363-premium-peacock-antique-bridal-jhumki-earring-shop-online-1-850x1000.jpg');
+    }
+
+    .product-info {
+      padding: 1.5rem;
+      background: var(--white);
+      opacity: 1;
+    }
+
+    .product-category {
+      font-size: 0.85rem;
+      color: var(--brown-medium);
+      margin-bottom: 0.5rem;
+    }
+
+    .product-name {
+      font-family: var(--font-heading);
+      font-size: 1.2rem;
+      color: var(--brown-dark);
+      margin-bottom: 0.5rem;
+    }
+
+    .product-rating {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .stars {
+      color: var(--gold);
+    }
+
+    .rating-count {
+      font-size: 0.85rem;
+      color: var(--gray);
+    }
+
+    .product-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .product-price {
+      font-family: var(--font-heading);
+      font-size: 1.4rem;
+      color: var(--brown-dark);
+    }
+
+    .product-price .original {
+      font-size: 1rem;
+      color: var(--gray);
+      text-decoration: line-through;
+      margin-left: 0.5rem;
+      font-family: var(--font-body);
+    }
+
+    .add-to-cart {
+      width: 45px;
+      height: 45px;
+      background: var(--gold);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--white);
+      transition: var(--transition);
+    }
+
+    .add-to-cart:hover {
+      background: var(--brown-dark);
+      transform: scale(1.1);
+    }
+
+    .add-to-cart.added {
+      background: #27ae60;
+    }
+
+    /* ========== Testimonials Section ========== */
+    .testimonials {
+      padding: 100px 0;
+      background: linear-gradient(135deg, var(--brown-dark) 0%, var(--brown-medium) 100%);
+      color: var(--white);
+    }
+
+    .testimonials .section-title {
+      color: var(--white);
+    }
+
+    .testimonials .section-subtitle {
+      color: rgba(255, 255, 255, 0.8);
+    }
+
+    .testimonial-container {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .testimonial-card {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      padding: 3rem;
+      text-align: center;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .testimonial-quote {
+      font-size: 4rem;
+      color: var(--gold);
+      line-height: 1;
+      margin-bottom: 1rem;
+    }
+
+    .testimonial-text {
+      font-size: 1.2rem;
+      line-height: 1.8;
+      margin-bottom: 2rem;
+      font-style: italic;
+    }
+
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+    }
+
+    .author-avatar {
+      width: 60px;
+      height: 60px;
+      background: linear-gradient(135deg, var(--gold) 0%, var(--brown-light) 100%);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+    }
+
+    .author-info h4 {
+      font-family: var(--font-heading);
+      margin-bottom: 0.2rem;
+    }
+
+    .author-info p {
+      font-size: 0.9rem;
+      opacity: 0.8;
+    }
+
+    .testimonial-stars {
+      color: var(--gold);
+      margin-top: 1.5rem;
+      font-size: 1.2rem;
+    }
+
+    /* ========== Feedback Section ========== */
+    .feedback {
+      padding: 100px 0;
+      background: var(--cream);
+    }
+
+    .feedback-container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .feedback-info h2 {
+      font-family: var(--font-heading);
+      font-size: clamp(2rem, 4vw, 2.5rem);
+      color: var(--brown-dark);
+      margin-bottom: 1.5rem;
+    }
+
+    .feedback-info p {
+      color: var(--gray);
+      margin-bottom: 2rem;
+      font-size: 1.1rem;
+    }
+
+    .contact-details {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .contact-icon {
+      width: 50px;
+      height: 50px;
+      background: var(--beige);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold);
+      font-size: 1.2rem;
+    }
+
+    .contact-text h4 {
+      font-weight: 600;
+      color: var(--brown-dark);
+    }
+
+    .contact-text p {
+      font-size: 0.9rem;
+      color: var(--gray);
+      margin: 0;
+    }
+
+    .feedback-form {
+      background: var(--white);
+      padding: 3rem;
+      border-radius: 20px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 500;
+      color: var(--brown-dark);
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 1rem;
+      border: 2px solid var(--beige);
+      border-radius: 10px;
+      font-family: var(--font-body);
+      font-size: 1rem;
+      transition: var(--transition);
+      background: var(--cream);
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--gold);
+      background: var(--white);
+    }
+
+    .form-group textarea {
+      resize: vertical;
+      min-height: 120px;
+    }
+
+    .rating-input {
+      display: flex;
+      gap: 0.5rem;
+      flex-direction: row-reverse;
+      justify-content: flex-end;
+    }
+
+    .rating-input input {
+      display: none;
+    }
+
+    .rating-input label {
+      font-size: 2rem;
+      color: var(--beige);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .rating-input label:hover,
+    .rating-input label:hover~label,
+    .rating-input input:checked~label {
+      color: var(--gold);
+    }
+
+    .btn-submit {
+      width: 100%;
+      padding: 1rem 2rem;
+      background: var(--gold);
+      color: var(--brown-dark);
+      border: none;
+      border-radius: 10px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .btn-submit:hover {
+      background: var(--brown-dark);
+      color: var(--white);
+    }
+
+    .success-message {
+      display: none;
+      background: #27ae60;
+      color: var(--white);
+      padding: 1rem;
+      border-radius: 10px;
+      text-align: center;
+      margin-top: 1rem;
+    }
+
+    .success-message.show {
+      display: block;
+      animation: slideIn 0.5s ease;
+    }
+
+    @keyframes slideIn {
+      from {
+        opacity: 0;
+        transform: translateY(-10px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* ========== Footer ========== */
+    .footer {
+      background: var(--brown-dark);
+      color: var(--white);
+      padding: 80px 0 30px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1.5fr;
+      gap: 3rem;
+      margin-bottom: 3rem;
+    }
+
+    .footer-brand .logo {
+      color: var(--white);
+      margin-bottom: 1rem;
+      display: inline-block;
+    }
+
+    .footer-brand p {
+      color: rgba(255, 255, 255, 0.7);
+      margin-bottom: 1.5rem;
+      line-height: 1.8;
+    }
+
+    .social-links {
+      display: flex;
+      gap: 1rem;
+    }
+
+    .social-link {
+      width: 40px;
+      height: 40px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: var(--transition);
+    }
+
+    .social-link:hover {
+      background: var(--gold);
+      transform: translateY(-3px);
+    }
+
+    .footer-column h4 {
+      font-family: var(--font-heading);
+      margin-bottom: 1.5rem;
+      color: var(--gold);
+    }
+
+    .footer-column ul li {
+      margin-bottom: 0.8rem;
+    }
+
+    .footer-column ul li a {
+      color: rgba(255, 255, 255, 0.7);
+      transition: var(--transition);
+    }
+
+    .footer-column ul li a:hover {
+      color: var(--gold);
+      padding-left: 5px;
+    }
+
+    .footer-contact li {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      margin-bottom: 1rem;
+      color: rgba(255, 255, 255, 0.7);
+    }
+
+    .footer-contact li i {
+      color: var(--gold);
+      margin-top: 3px;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding-top: 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .footer-bottom p {
+      color: rgba(255, 255, 255, 0.7);
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 2rem;
+    }
+
+    .footer-links a {
+      color: rgba(255, 255, 255, 0.7);
+    }
+
+    .footer-links a:hover {
+      color: var(--gold);
+    }
+
+    /* ========== Scroll to Top ========== */
+    .scroll-top {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      width: 50px;
+      height: 50px;
+      background: var(--gold);
+      color: var(--white);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      opacity: 0;
+      visibility: hidden;
+      transition: var(--transition);
+      z-index: 999;
+      box-shadow: var(--shadow-md);
+    }
+
+    .scroll-top.visible {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .scroll-top:hover {
+      background: var(--brown-dark);
+      transform: translateY(-5px);
+    }
+
+    /* ========== Cart Modal ========== */
+    .cart-modal {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: 400px;
+      height: 100vh;
+      background: var(--white);
+      z-index: 1001;
+      transform: translateX(100%);
+      transition: var(--transition-slow);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .cart-modal.active {
+      transform: translateX(0);
+    }
+
+    .cart-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 1000;
+      opacity: 0;
+      visibility: hidden;
+      transition: var(--transition);
+    }
+
+    .cart-overlay.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .cart-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.5rem;
+      border-bottom: 1px solid var(--beige);
+    }
+
+    .cart-header h3 {
+      font-family: var(--font-heading);
+      color: var(--brown-dark);
+    }
+
+    .cart-close {
+      width: 35px;
+      height: 35px;
+      background: var(--beige);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .cart-close:hover {
+      background: var(--brown-dark);
+      color: var(--white);
+    }
+
+    .cart-items {
+      padding: 1.5rem;
+      max-height: calc(100vh - 250px);
+      overflow-y: auto;
+    }
+
+    .cart-item {
+      display: flex;
+      gap: 1rem;
+      padding: 1rem 0;
+      border-bottom: 1px solid var(--beige);
+    }
+
+    .cart-item-img {
+      width: 80px;
+      height: 80px;
+      background: var(--beige);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .cart-item-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .cart-item-info {
+      flex: 1;
+    }
+
+    .cart-item-info h4 {
+      font-weight: 600;
+      color: var(--brown-dark);
+      margin-bottom: 0.3rem;
+    }
+
+    .cart-item-info p {
+      color: var(--gray);
+      font-size: 0.9rem;
+    }
+
+    .cart-item-price {
+      color: var(--gold);
+      font-weight: 600;
+      font-family: var(--font-heading);
+    }
+
+    .cart-item-remove {
+      color: #e74c3c;
+      cursor: pointer;
+    }
+
+    .cart-footer {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 1.5rem;
+      background: var(--cream);
+      border-top: 1px solid var(--beige);
+    }
+
+    .cart-total {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 1rem;
+      font-size: 1.2rem;
+      font-weight: 600;
+    }
+
+    .cart-total span:last-child {
+      color: var(--gold);
+      font-family: var(--font-heading);
+    }
+
+    .btn-checkout {
+      width: 100%;
+      padding: 1rem;
+      background: var(--gold);
+      color: var(--brown-dark);
+      border: none;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .btn-checkout:hover {
+      background: var(--brown-dark);
+      color: var(--white);
+    }
+
+    .cart-empty {
+      text-align: center;
+      padding: 3rem;
+      color: var(--gray);
+    }
+
+    .cart-empty i {
+      font-size: 4rem;
+      color: var(--beige);
+      margin-bottom: 1rem;
+    }
+
+    /* ========== Responsive Design ========== */
+    @media (max-width: 1024px) {
+      .hero-container {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .hero-content {
+        order: 1;
+      }
+
+      .hero-visual {
+        order: 0;
+        height: 350px;
+      }
+
+      .hero-description {
+        margin: 0 auto 2rem;
+      }
+
+      .hero-buttons {
+        justify-content: center;
+      }
+
+      .hero-stats {
+        justify-content: center;
+      }
+
+      .about-container,
+      .feedback-container {
+        grid-template-columns: 1fr;
+      }
+
+      .about-floating-card {
+        right: 20px;
+        bottom: -20px;
+      }
+
+      .why-cards {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .products-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .nav-left {
+        display: none;
+      }
+
+      .hamburger {
+        display: flex;
+      }
+
+      .mobile-menu {
+        display: block;
+      }
+
+      .hero {
+        min-height: auto;
+        padding: 120px 0 80px;
+      }
+
+      .hero-visual {
+        height: 300px;
+      }
+
+      .jhumka-item {
+        transform: scale(0.8);
+      }
+
+      .hero-stats {
+        flex-direction: column;
+        gap: 1.5rem;
+        align-items: center;
+      }
+
+      .about-features {
+        grid-template-columns: 1fr;
+      }
+
+      .why-cards {
+        grid-template-columns: 1fr;
+      }
+
+      .products-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .social-links {
+        justify-content: center;
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .footer-links {
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .cart-modal {
+        width: 100%;
+      }
+
+      .feedback-form {
+        padding: 2rem;
+      }
+
+      .testimonial-container {
+        grid-template-columns: 1fr;
+      }
+
+      .testimonial-card {
+        padding: 2rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .container {
+        padding: 0 15px;
+      }
+
+      .hero-title {
+        font-size: 2rem;
+      }
+
+      .btn {
+        padding: 0.8rem 1.5rem;
+        font-size: 0.9rem;
+      }
+
+      .section-title {
+        font-size: 1.8rem;
+      }
+
+      .product-image {
+        height: 220px;
+      }
+
+      .about-img-main {
+        height: 350px;
+      }
+
+      .about-floating-card {
+        position: relative;
+        right: 0;
+        bottom: 0;
+        margin-top: 1rem;
+      }
+
+      .scroll-top {
+        width: 40px;
+        height: 40px;
+        bottom: 20px;
+        right: 20px;
+      }
+    }
+
+    /* ========== Loading Animation ========== */
+    .loader {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: var(--cream);
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .loader-jhumka {
+      font-size: 4rem;
+      animation: bounce 1s ease infinite;
+    }
+
+    @keyframes bounce {
+
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-20px);
+      }
+    }
+
+    .loader.hidden {
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.5s ease;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Loader -->
+  <div class="loader" id="loader">
+    <div class="loader-jhumka">🪙</div>
+    <p style="font-family: var(--font-heading); color: var(--brown-dark);">Loading JhumkaGlow...</p>
+  </div>
+
+  <!-- Header -->
+  <header class="header" id="header">
+    <div class="header-container">
+      <nav class="nav-left">
+        <a href="#shop">Shop</a>
+        <a href="#collections">Collections</a>
+        <a href="#about">About Us</a>
+        <a href="#feedback">Feedback</a>
+      </nav>
+
+      <a href="#" class="logo">Jhumka<span>Glow</span></a>
+
+      <div class="nav-right">
+        <div class="nav-icon" id="searchIcon">
+          <i class="fas fa-search"></i>
+        </div>
+        <div class="nav-icon">
+          <i class="fas fa-user"></i>
+        </div>
+        <div class="nav-icon" id="cartIcon">
+          <i class="fas fa-shopping-bag"></i>
+          <span class="cart-count" id="cartCount">0</span>
+        </div>
+        <div class="hamburger" id="hamburger">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#shop">Shop</a>
+    <a href="#collections">Collections</a>
+    <a href="#about">About Us</a>
+    <a href="#feedback">Feedback</a>
+    <a href="#contact">Contact</a>
+  </div>
+
+  <!-- Cart Modal -->
+  <div class="cart-overlay" id="cartOverlay"></div>
+  <div class="cart-modal" id="cartModal">
+    <div class="cart-header">
+      <h3>Shopping Cart</h3>
+      <div class="cart-close" id="cartClose">
+        <i class="fas fa-times"></i>
+      </div>
+    </div>
+    <div class="cart-items" id="cartItems">
+      <div class="cart-empty">
+        <i class="fas fa-shopping-bag"></i>
+        <p>Your cart is empty</p>
+      </div>
+    </div>
+    <div class="cart-footer">
+      <div class="cart-total">
+        <span>Total:</span>
+        <span id="cartTotal">₹0</span>
+      </div>
+      <button class="btn-checkout">Proceed to Checkout</button>
+    </div>
+  </div>
+
+  <!-- Hero Section -->
+  <section class="hero" id="home">
+    <div class="hero-container container">
+      <div class="hero-content">
+        <span class="hero-badge">✨ Handcrafted with Love</span>
+        <h1 class="hero-title">Traditional Elegance, <span>Handcrafted Beauty</span></h1>
+        <p class="hero-description">Discover the artistry of handcrafted Indian earrings. Each piece tells a story of
+          tradition, culture, and timeless elegance.</p>
+        <div class="hero-buttons">
+          <a href="#shop" class="btn btn-primary">
+            <i class="fas fa-shopping-bag"></i>
+            Shop Now
+          </a>
+          <a href="#collections" class="btn btn-secondary">
+            <i class="fas fa-gem"></i>
+            View Collections
+          </a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-item">
+            <h3>5000+</h3>
+            <p>Happy Customers</p>
+          </div>
+          <div class="stat-item">
+            <h3>200+</h3>
+            <p>Unique Designs</p>
+          </div>
+          <div class="stat-item">
+            <h3>100%</h3>
+            <p>Handcrafted</p>
+          </div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="jhumka-showcase">
+          <div class="jhumka-item jhumka-1"></div>
+          <div class="jhumka-item jhumka-2"></div>
+          <div class="jhumka-item jhumka-3"></div>
+          <div class="jhumka-item jhumka-4"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section class="about" id="about">
+    <div class="container about-container">
+      <div class="about-image">
+        <div class="about-img-main"></div>
+        <div class="about-floating-card">
+          <div class="floating-icon">👑</div>
+          <div class="floating-text">
+            <h4>50+ Years</h4>
+            <p>of Artisan Heritage</p>
+          </div>
+        </div>
+      </div>
+      <div class="about-content">
+        <h2>About <span>JhumkaGlow</span></h2>
+        <p>We are a traditional jewelry brand dedicated to preserving the art of handcrafted Indian earrings. Each
+          jhumka is meticulously crafted using time-honored artisan techniques passed down through generations.</p>
+        <p>At JhumkaGlow, we believe that true beauty comes from tradition, not mass production. Our artisans pour their
+          heart and soul into every piece, ensuring unmatched quality and elegance.</p>
+
+        <div class="about-features">
+          <div class="feature-item">
+            <div class="feature-icon">
+              <i class="fas fa-hands"></i>
+            </div>
+            <div class="feature-text">
+              <h4>Artisan Crafted</h4>
+              <p>Made by skilled craftsmen</p>
+            </div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon">
+              <i class="fas fa-gem"></i>
+            </div>
+            <div class="feature-text">
+              <h4>Premium Materials</h4>
+              <p>Only the finest quality</p>
+            </div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon">
+              <i class="fas fa-certificate"></i>
+            </div>
+            <div class="feature-text">
+              <h4>Authentic Designs</h4>
+              <p>Traditional patterns</p>
+            </div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon">
+              <i class="fas fa-heart"></i>
+            </div>
+            <div class="feature-text">
+              <h4>Made with Love</h4>
+              <p>Every piece is special</p>
+            </div>
+          </div>
+        </div>
+
+        <a href="#shop" class="btn btn-primary">Explore Collection</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Choose Section -->
+  <section class="why-choose" id="collections">
+    <div class="container">
+      <h2 class="section-title">Why Choose JhumkaGlow?</h2>
+      <p class="section-subtitle">Experience the difference of authentic handcrafted earrings that celebrate our rich
+        cultural heritage.</p>
+
+      <div class="why-cards">
+        <div class="why-card">
+          <div class="why-icon">✨</div>
+          <h3>100% Handcrafted</h3>
+          <p>Pure artisan craftsmanship with traditional techniques. Each piece is unique and made with meticulous
+            attention to detail.</p>
+        </div>
+        <div class="why-card">
+          <div class="why-icon">💎</div>
+          <h3>Premium Quality Materials</h3>
+          <p>Gold plating, kundan work, pearls, and precious stones. We use only the finest materials for lasting
+            beauty.</p>
+        </div>
+        <div class="why-card">
+          <div class="why-icon">🎁</div>
+          <h3>Perfect for All Occasions</h3>
+          <p>Weddings, festivals, parties, and gifting. Find the perfect jhumka for every special moment in life.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Products Section -->
+  <section class="products" id="shop">
+    <div class="container">
+      <h2 class="section-title">Best Sellers</h2>
+      <p class="section-subtitle">Our most loved jhumkas, cherished by thousands of customers across India.</p>
+
+      <div class="products-grid">
+        <!-- Product 1 -->
+        <div class="product-card" data-product="1">
+          <span class="product-badge">Bestseller</span>
+          <div class="product-wishlist" onclick="toggleWishlist(this)">
+            <i class="far fa-heart"></i>
+          </div>
+          <div class="product-image"></div>
+          <div class="product-info">
+            <p class="product-category">Kundan Collection</p>
+            <h3 class="product-name">Royal Kundan Jhumka</h3>
+            <div class="product-rating">
+              <div class="stars">
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+              </div>
+              <span class="rating-count">(2.8k Reviews)</span>
+            </div>
+            <div class="product-footer">
+              <div class="product-price">
+                ₹2,499
+                <span class="original">₹3,499</span>
+              </div>
+              <button class="add-to-cart" onclick="addToCart('Royal Kundan Jhumka', 2499, event)">
+                <i class="fas fa-plus"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product 2 -->
+        <div class="product-card" data-product="2">
+          <span class="product-badge">New Arrival</span>
+          <div class="product-wishlist" onclick="toggleWishlist(this)">
+            <i class="far fa-heart"></i>
+          </div>
+          <div class="product-image"></div>
+          <div class="product-info">
+            <p class="product-category">Temple Collection</p>
+            <h3 class="product-name">Long Chain jhumka</h3>
+            <div class="product-rating">
+              <div class="stars">
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+              </div>
+              <span class="rating-count">(2.1k Reviews)</span>
+            </div>
+            <div class="product-footer">
+              <div class="product-price">
+                ₹3,299
+                <span class="original">₹4,499</span>
+              </div>
+              <button class="add-to-cart" onclick="addToCart('Temple Gold Jhumka', 3299, event)">
+                <i class="fas fa-plus"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product 3 -->
+        <div class="product-card" data-product="3">
+          <span class="product-badge">Popular</span>
+          <div class="product-wishlist" onclick="toggleWishlist(this)">
+            <i class="far fa-heart"></i>
+          </div>
+          <div class="product-image"></div>
+          <div class="product-info">
+            <p class="product-category">Antique Collection</p>
+            <h3 class="product-name">Peacock style Jhumka</h3>
+            <div class="product-rating">
+              <div class="stars">
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+              </div>
+              <span class="rating-count">(3.5k Reviews)</span>
+            </div>
+            <div class="product-footer">
+              <div class="product-price">
+                ₹1,899
+                <span class="original">₹2,699</span>
+              </div>
+              <button class="add-to-cart" onclick="addToCart('Pearl Drop Jhumka', 1899, event)">
+                <i class="fas fa-plus"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials Section -->
+  <section class="testimonials">
+    <div class="container">
+      <h2 class="section-title">Real People, Real Results</h2>
+      <p class="section-subtitle">See what our customers have to say about their JhumkaGlow experience.</p>
+
+      <div class="testimonial-container">
+        <!-- Positive Review -->
+        <div class="testimonial-card">
+          <div class="testimonial-quote">"</div>
+          <p class="testimonial-text">The jhumkas from JhumkaGlow are absolutely stunning! The intricate craftsmanship
+            and elegant designs are beyond beautiful. I wore them to my daughter's wedding and received countless
+            compliments. These are heirloom-quality pieces!</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">👩</div>
+            <div class="author-info">
+              <h4>Priya Sharma</h4>
+              <p>Mumbai, Maharashtra</p>
+            </div>
+          </div>
+          <div class="testimonial-stars">
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+          </div>
+        </div>
+
+        <!-- Negative Review 1 -->
+        <div class="testimonial-card">
+          <div class="testimonial-quote">"</div>
+          <p class="testimonial-text">I ordered the Temple Gold Jhumka but the delivery took 3 weeks instead of the
+            promised 7-10 days. When it finally arrived, the gold plating looked slightly different from the website
+            photos. The design is nice but I expected better quality for the price.</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">👤</div>
+            <div class="author-info">
+              <h4>Anjali Reddy</h4>
+              <p>Bangalore, Karnataka</p>
+            </div>
+          </div>
+          <div class="testimonial-stars">
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="far fa-star"></i>
+            <i class="far fa-star"></i>
+            <i class="far fa-star"></i>
+          </div>
+        </div>
+
+        <!-- Negative Review 2 -->
+        <div class="testimonial-card">
+          <div class="testimonial-quote">"</div>
+          <p class="testimonial-text">The jhumkas are pretty but I'm disappointed with the pearls quality. One of the
+            pearls fell off after just two wears. Customer service was slow to respond. The kundan work is decent but
+            not worth ₹2,499. Would recommend looking at other options.</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">👩</div>
+            <div class="author-info">
+              <h4>Sneha Patel</h4>
+              <p>Ahmedabad, Gujarat</p>
+            </div>
+          </div>
+          <div class="testimonial-stars">
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="far fa-star"></i>
+            <i class="far fa-star"></i>
+            <i class="far fa-star"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Feedback Section -->
+  <section class="feedback" id="feedback">
+    <div class="container feedback-container">
+      <div class="feedback-info">
+        <h2>We Value Your Feedback</h2>
+        <p>Your opinions help us improve and create better products for you. Share your experience with JhumkaGlow and
+          help us serve you better.</p>
+
+        <div class="contact-details">
+          <div class="contact-item">
+            <div class="contact-icon">
+              <i class="fas fa-envelope"></i>
+            </div>
+            <div class="contact-text">
+              <h4>Email Us</h4>
+              <p>hello@jhumkaglow.com</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">
+              <i class="fas fa-phone"></i>
+            </div>
+            <div class="contact-text">
+              <h4>Call Us</h4>
+              <p>+91 98765 43210</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">
+              <i class="fas fa-clock"></i>
+            </div>
+            <div class="contact-text">
+              <h4>Working Hours</h4>
+              <p>Mon-Sat 10AM-7PM IST</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <form class="feedback-form" id="feedbackForm">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="name">Full Name *</label>
+            <input type="text" id="name" name="name" required placeholder="Enter your name">
+          </div>
+          <div class="form-group">
+            <label for="email">Email Address *</label>
+            <input type="email" id="email" name="email" required placeholder="Enter your email">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="category">Feedback Category</label>
+          <select id="category" name="category">
+            <option value="">Select a category</option>
+            <option value="product">Product Quality</option>
+            <option value="delivery">Delivery Experience</option>
+            <option value="service">Customer Service</option>
+            <option value="website">Website Experience</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Your Rating</label>
+          <div class="rating-input">
+            <input type="radio" id="star5" name="rating" value="5">
+            <label for="star5"><i class="fas fa-star"></i></label>
+            <input type="radio" id="star4" name="rating" value="4">
+            <label for="star4"><i class="fas fa-star"></i></label>
+            <input type="radio" id="star3" name="rating" value="3">
+            <label for="star3"><i class="fas fa-star"></i></label>
+            <input type="radio" id="star2" name="rating" value="2">
+            <label for="star2"><i class="fas fa-star"></i></label>
+            <input type="radio" id="star1" name="rating" value="1">
+            <label for="star1"><i class="fas fa-star"></i></label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="message">Your Message</label>
+          <textarea id="message" name="message" placeholder="Share your thoughts with us..."></textarea>
+        </div>
+
+        <button type="submit" class="btn-submit">Submit Feedback</button>
+
+        <div class="success-message" id="successMessage">
+          <i class="fas fa-check-circle"></i> Thank you for your feedback! We appreciate your time.
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#" class="logo">Jhumka<span>Glow</span></a>
+          <p>Celebrating the art of traditional Indian jewelry. Each piece is handcrafted with love and precision,
+            bringing timeless elegance to your collection.</p>
+          <div class="social-links">
+            <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+            <a href="#" class="social-link"><i class="fab fa-pinterest"></i></a>
+          </div>
+        </div>
+
+        <div class="footer-column">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="#shop">Shop</a></li>
+            <li><a href="#about">About Us</a></li>
+            <li><a href="#collections">Collections</a></li>
+            <li><a href="#feedback">Feedback</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-column">
+          <h4>Customer Care</h4>
+          <ul>
+            <li><a href="#">Contact Us</a></li>
+            <li><a href="#">Shipping Info</a></li>
+            <li><a href="#">Returns & Exchange</a></li>
+            <li><a href="#">FAQ</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-column">
+          <h4>Contact Info</h4>
+          <ul class="footer-contact">
+            <li>
+              <i class="fas fa-envelope"></i>
+              <span>hello@jhumkaglow.com</span>
+            </li>
+            <li>
+              <i class="fas fa-phone"></i>
+              <span>+91 98765 43210</span>
+            </li>
+            <li>
+              <i class="fas fa-clock"></i>
+              <span>Mon-Sat 10AM-7PM IST</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2025 JhumkaGlow. All rights reserved.</p>
+        <div class="footer-links">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+          <a href="#">Sitemap</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scroll to Top -->
+  <div class="scroll-top" id="scrollTop">
+    <i class="fas fa-arrow-up"></i>
+  </div>
+
+  <script>
+    // ========== Loader ==========
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        const loader = document.getElementById('loader');
+        if (loader) {
+          loader.classList.add('hidden');
+        }
+      }, 1500);
+    });
+
+    // ========== Header Scroll Effect ==========
+    const header = document.getElementById('header');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 100) {
+        header.classList.add('scrolled');
+      } else {
+        header.classList.remove('scrolled');
+      }
+    });
+
+    // ========== Mobile Menu ==========
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobileMenu');
+
+    hamburger.addEventListener('click', () => {
+      hamburger.classList.toggle('active');
+      mobileMenu.classList.toggle('active');
+    });
+
+    // Close mobile menu when clicking a link
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        hamburger.classList.remove('active');
+        mobileMenu.classList.remove('active');
+      });
+    });
+
+    // ========== Cart Functionality ==========
+    let cart = [];
+    const cartIcon = document.getElementById('cartIcon');
+    const cartModal = document.getElementById('cartModal');
+    const cartOverlay = document.getElementById('cartOverlay');
+    const cartClose = document.getElementById('cartClose');
+    const cartItems = document.getElementById('cartItems');
+    const cartCount = document.getElementById('cartCount');
+    const cartTotal = document.getElementById('cartTotal');
+
+    cartIcon.addEventListener('click', () => {
+      cartModal.classList.add('active');
+      cartOverlay.classList.add('active');
+    });
+
+    cartClose.addEventListener('click', closeCart);
+    cartOverlay.addEventListener('click', closeCart);
+
+    function closeCart() {
+      cartModal.classList.remove('active');
+      cartOverlay.classList.remove('active');
+    }
+
+    function addToCart(name, price, event) {
+      const existingItem = cart.find(item => item.name === name);
+
+      if (existingItem) {
+        existingItem.quantity++;
+      } else {
+        cart.push({ name, price, quantity: 1 });
+      }
+
+      updateCart();
+
+      // Animation feedback
+      if (event && event.target) {
+        event.target.closest('.add-to-cart').classList.add('added');
+        setTimeout(() => {
+          event.target.closest('.add-to-cart').classList.remove('added');
+        }, 1000);
+      }
+    }
+
+    function removeFromCart(index) {
+      cart.splice(index, 1);
+      updateCart();
+    }
+
+    function updateCart() {
+      cartCount.textContent = cart.reduce((sum, item) => sum + item.quantity, 0);
+
+      if (cart.length === 0) {
+        cartItems.innerHTML = `
+                    <div class="cart-empty">
+                        <i class="fas fa-shopping-bag"></i>
+                        <p>Your cart is empty</p>
+                    </div>
+                `;
+      } else {
+        cartItems.innerHTML = cart.map((item, index) => `
+                    <div class="cart-item">
+                        <div class="cart-item-img">🪙</div>
+                        <div class="cart-item-info">
+                            <h4>${item.name}</h4>
+                            <p>Qty: ${item.quantity}</p>
+                            <span class="cart-item-price">₹${item.price * item.quantity}</span>
+                        </div>
+                        <div class="cart-item-remove" onclick="removeFromCart(${index})">
+                            <i class="fas fa-trash"></i>
+                        </div>
+                    </div>
+                `).join('');
+      }
+
+      const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+      cartTotal.textContent = `₹${total}`;
+
+      // Save to localStorage
+      localStorage.setItem('jhumkaglowCart', JSON.stringify(cart));
+    }
+
+    // Load cart from localStorage
+    const savedCart = localStorage.getItem('jhumkaglowCart');
+    if (savedCart) {
+      cart = JSON.parse(savedCart);
+      updateCart();
+    }
+
+    // ========== Wishlist Toggle ==========
+    function toggleWishlist(element) {
+      element.classList.toggle('active');
+      const icon = element.querySelector('i');
+      if (element.classList.contains('active')) {
+        icon.classList.remove('far');
+        icon.classList.add('fas');
+      } else {
+        icon.classList.remove('fas');
+        icon.classList.add('far');
+      }
+    }
+
+    // ========== Feedback Form ==========
+    const feedbackForm = document.getElementById('feedbackForm');
+    const successMessage = document.getElementById('successMessage');
+
+    feedbackForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      const formData = {
+        name: document.getElementById('name').value,
+        email: document.getElementById('email').value,
+        category: document.getElementById('category').value,
+        rating: document.querySelector('input[name="rating"]:checked')?.value || 'Not rated',
+        message: document.getElementById('message').value,
+        timestamp: new Date().toISOString()
+      };
+
+      // Save to localStorage
+      const feedbacks = JSON.parse(localStorage.getItem('jhumkaglowFeedbacks') || '[]');
+      feedbacks.push(formData);
+      localStorage.setItem('jhumkaglowFeedbacks', JSON.stringify(feedbacks));
+
+      // Show success message
+      successMessage.classList.add('show');
+
+      // Reset form
+      feedbackForm.reset();
+
+      // Hide success message after 5 seconds
+      setTimeout(() => {
+        successMessage.classList.remove('show');
+      }, 5000);
+    });
+
+    // ========== Scroll to Top ==========
+    const scrollTop = document.getElementById('scrollTop');
+
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 500) {
+        scrollTop.classList.add('visible');
+      } else {
+        scrollTop.classList.remove('visible');
+      }
+    });
+
+    scrollTop.addEventListener('click', () => {
+      window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+      });
+    });
+
+    // ========== GSAP Animations ==========
+    gsap.registerPlugin(ScrollTrigger);
+
+    // Hero animations
+    gsap.from('.hero-badge', {
+      opacity: 0,
+      y: 30,
+      duration: 1,
+      delay: 1.5
+    });
+
+    gsap.from('.hero-title', {
+      opacity: 0,
+      y: 50,
+      duration: 1,
+      delay: 1.7
+    });
+
+    gsap.from('.hero-description', {
+      opacity: 0,
+      y: 30,
+      duration: 1,
+      delay: 1.9
+    });
+
+    gsap.from('.hero-buttons', {
+      opacity: 0,
+      y: 30,
+      duration: 1,
+      delay: 2.1
+    });
+
+    gsap.from('.hero-stats', {
+      opacity: 0,
+      y: 30,
+      duration: 1,
+      delay: 2.3
+    });
+
+    gsap.from('.jhumka-item', {
+      opacity: 0,
+      scale: 0,
+      stagger: 0.2,
+      duration: 1,
+      delay: 2
+    });
+
+    // Scroll animations
+    gsap.from('.about-image', {
+      scrollTrigger: {
+        trigger: '.about',
+        start: 'top 80%'
+      },
+      opacity: 0,
+      x: -100,
+      duration: 1
+    });
+
+    gsap.from('.about-content', {
+      scrollTrigger: {
+        trigger: '.about',
+        start: 'top 80%'
+      },
+      opacity: 0,
+      x: 100,
+      duration: 1
+    });
+
+    // Why cards - no animation to ensure visibility
+    // gsap.from('.why-card', {
+    //   scrollTrigger: {
+    //     trigger: '.why-choose',
+    //     start: 'top 80%'
+    //   },
+    //   opacity: 0,
+    //   y: 50,
+    //   stagger: 0.2,
+    //   duration: 0.8
+    // });
+
+    // Product cards - no animation to ensure consistent opacity
+    // gsap.from('.product-card', {
+    //   scrollTrigger: {
+    //     trigger: '.products',
+    //     start: 'top 80%'
+    //   },
+    //   opacity: 0,
+    //   y: 50,
+    //   stagger: 0.2,
+    //   duration: 0.8
+    // });
+
+    gsap.from('.testimonial-card', {
+      scrollTrigger: {
+        trigger: '.testimonials',
+        start: 'top 80%'
+      },
+      opacity: 0,
+      scale: 0.9,
+      duration: 1
+    });
+
+    gsap.from('.feedback-info', {
+      scrollTrigger: {
+        trigger: '.feedback',
+        start: 'top 80%'
+      },
+      opacity: 0,
+      x: -100,
+      duration: 1
+    });
+
+    gsap.from('.feedback-form', {
+      scrollTrigger: {
+        trigger: '.feedback',
+        start: 'top 80%'
+      },
+      opacity: 0,
+      x: 100,
+      duration: 1
+    });
+
+    // Smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({
+            behavior: 'smooth',
+            block: 'start'
+          });
+        }
+      });
+    });
+  </script>
+</body>
+
+</html>
